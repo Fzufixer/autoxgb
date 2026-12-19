@@ -155,6 +155,8 @@ package and the command stay `autoxgb`.
   origin, and `AUTOXGB_ALLOWED_HOSTS` to change the Host check. A wildcard origin is refused.
 
 ### Fixed
+- `AutoEncoder` now fills categorical `None` and `NaN` with the training mode before
+  fitting and applying encoders, avoiding unused one-hot columns (#186).
 - **Domain templates advertised settings that training never used** (#12). Templates no
   longer declare hyperparameters or compliance checks: `scale_pos_weight` and the other
   "recommended" values never reached XGBoost, and most checks reported a pass without
